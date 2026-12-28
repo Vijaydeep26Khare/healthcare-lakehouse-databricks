@@ -1,0 +1,85 @@
+{
+  "catalog": "healthcare",
+  "schema": "lakehouse",
+  "token_salt_secret": "secret://healthcare-prod/patient-token-salt",
+  "sources": [
+    {
+      "entity": "patients",
+      "source_name": "oracle_patient_registry",
+      "format": "jdbc",
+      "url": "secret://healthcare-prod/oracle-jdbc-url",
+      "dbtable": "CLINICAL.PATIENTS",
+      "driver": "oracle.jdbc.OracleDriver",
+      "options": {
+        "user": "secret://healthcare-prod/oracle-user",
+        "password": "secret://healthcare-prod/oracle-password",
+        "fetchsize": "10000"
+      },
+      "column_map": {
+        "MRN": "patient_id",
+        "DOB": "birth_date",
+        "GENDER": "sex",
+        "POSTAL_CODE": "postal_code",
+        "PAYER_TYPE": "insurance_type"
+      }
+    },
+    {
+      "entity": "encounters",
+      "source_name": "bigquery_encounters",
+      "format": "bigquery",
+      "table": "project_id.clinical_dataset.encounters",
+      "options": {
+        "parentProject": "project_id"
+      },
+      "column_map": {
+        "visit_id": "encounter_id",
+        "mrn": "patient_id",
+        "attending_provider_id": "provider_id",
+        "visit_date": "encounter_date",
+        "visit_type": "encounter_type",
+        "primary_diagnosis": "diagnosis_code",
+        "billed_charge": "total_charge",
+        "status": "encounter_status"
+      }
+    },
+    {
+      "entity": "providers",
+      "source_name": "sap_provider_directory",
+      "format": "jdbc",
+      "url": "secret://healthcare-prod/sap-jdbc-url",
+      "dbtable": "HEALTHCARE_PROVIDER_DIRECTORY",
+      "driver": "com.sap.db.jdbc.Driver",
+      "options": {
+        "user": "secret://healthcare-prod/sap-user",
+        "password": "secret://healthcare-prod/sap-password"
+      },
+      "column_map": {
+        "PROVIDER_NUMBER": "provider_id",
+        "SPECIALTY_NAME": "specialty",
+        "COST_CENTER": "department"
+      }
+    },
+    {
+      "entity": "claims",
+      "source_name": "oracle_claims",
+      "format": "jdbc",
+      "url": "secret://healthcare-prod/oracle-jdbc-url",
+      "dbtable": "BILLING.CLAIMS",
+      "driver": "oracle.jdbc.OracleDriver",
+      "options": {
+        "user": "secret://healthcare-prod/oracle-user",
+        "password": "secret://healthcare-prod/oracle-password",
+        "fetchsize": "10000"
+      },
+      "column_map": {
+        "CLAIM_NUMBER": "claim_id",
+        "VISIT_ID": "encounter_id",
+        "INSURER": "payer",
+        "BILLED_TOTAL": "billed_amount",
+        "PAID_TOTAL": "paid_amount",
+        "CLAIM_STATE": "claim_status",
+        "SUBMITTED_AT": "claim_date"
+      }
+    }
+  ]
+}

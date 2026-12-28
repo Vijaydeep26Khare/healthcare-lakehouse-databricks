@@ -1,0 +1,27 @@
+{
+  "catalog": "healthcare_dev",
+  "schema": "lakehouse",
+  "demo_token_salt": "DEMO-ONLY-never-use-with-real-data",
+  "sources": [
+    {
+      "entity": "patients",
+      "source_name": "synthetic_patients",
+      "format": "synthetic"
+    },
+    {
+      "entity": "encounters",
+      "source_name": "synthetic_encounters",
+      "format": "synthetic"
+    },
+    {
+      "entity": "providers",
+      "source_name": "synthetic_providers",
+      "format": "synthetic"
+    },
+    {
+      "entity": "claims",
+      "source_name": "synthetic_claims",
+      "format": "synthetic"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+resources:
+  jobs:
+    healthcare_lakehouse:
+      name: healthcare-lakehouse-${bundle.target}
+      description: Ingest healthcare sources and publish Bronze through Platinum Delta tables.
+      max_concurrent_runs: 1
+      job_clusters:
+        - job_cluster_key: healthcare_cluster
+          new_cluster:
+            spark_version: ${var.spark_version}
+            node_type_id: ${var.node_type_id}
+            num_workers: 2
+            data_security_mode: SINGLE_USER
+            single_user_name: ${workspace.current_user.userName}
+            autotermination_minutes: 20
+      tasks:
+        - task_key: run_medallion_pipeline
+          job_cluster_key: healthcare_cluster
+          spark_python_task:
+            python_file: ../src/lakehouse_pipeline.py
+            parameters:
+              - --config
+              - config/demo.json
+              - --catalog
+              - ${var.catalog}
+              - --schema
+              - ${var.schema}

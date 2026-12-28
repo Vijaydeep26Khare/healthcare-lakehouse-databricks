@@ -1,0 +1,29 @@
+bundle:
+  name: healthcare-lakehouse-databricks
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for this deployment
+    default: healthcare_dev
+  schema:
+    description: Database/schema for the lakehouse tables
+    default: lakehouse
+  node_type_id:
+    description: Cloud-specific Databricks worker node type
+    default: i3.xlarge
+  spark_version:
+    description: Databricks Runtime version
+    default: 15.4.x-scala2.12
+
+targets:
+  dev:
+    default: true
+    mode: development
+  prod:
+    mode: production
+    variables:
+      catalog: healthcare
+      schema: lakehouse
